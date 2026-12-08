@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="界筑：面向零基础创作者的可视化前端搭建与导出平台。" />
+  <title>界筑 Jezu · 可视化前端搭建平台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c1729'/%3E%3Cpath d='M16 16h14v7h-7v18h18V23h-7v-7h14v32H16z' fill='%236ee7c7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=97778a21" />
+  <link rel="stylesheet" href="agent-editor.css?v=97778a21" />
+</head>
+<body>
+  <section class="dashboard" id="dashboardView" aria-labelledby="dashboardTitle" hidden>
+    <header class="dashboard-header"><div class="brand"><span class="brand-mark">界</span><span><strong>界筑</strong><small>Jezu · Visual Web Studio</small></span></div><div class="dashboard-actions"><button class="ghost-btn" id="showTemplatesBtn">模板中心</button><button class="primary-btn" id="newProjectBtn">＋ 新建项目</button></div></header>
+    <main class="dashboard-main"><div class="dashboard-intro"><div><span class="eyebrow">YOUR WORKSPACE</span><h1 id="dashboardTitle">从一个想法，开始搭建</h1><p>选择已有项目继续编辑，或从空白页、完整模板和一句话生成开始。</p></div><div class="dashboard-search"><label for="projectSearch">搜索项目</label><input id="projectSearch" placeholder="输入项目名称" /></div></div><div class="storage-meter" id="storageMeter" aria-live="polite"></div><section class="recent-section"><div class="section-heading"><div><h2>最近编辑</h2><p>本机自动保存，刷新后可继续编辑。</p></div><button class="text-btn" id="newProjectEmptyBtn">新建空白项目</button></div><div class="project-grid" id="recentProjects" aria-live="polite"></div></section><section class="all-projects"><div class="section-heading"><div><h2>我的项目</h2><p id="projectCount">正在载入项目…</p></div></div><div class="project-grid" id="projectList"></div><div class="empty-projects" id="emptyProjects" hidden><span>◇</span><h2>还没有项目</h2><p>从模板开始，快速完成第一版展示网站。</p><button class="primary-btn" id="emptyCreateBtn">创建第一个项目</button></div></section></main>
+  </section>
+
+  <section id="editorView" data-editor-mode="edit" hidden>
+  <header class="topbar">
+    <div class="editor-identity">
+      <button class="editor-projects" id="backToDashboardBtn" title="返回项目工作台" aria-label="返回项目工作台">界</button>
+      <label class="project-name"><span class="sr-only">项目名称</span><input id="projectName" value="我的网站项目" maxlength="40" /></label>
+      <div class="save-state" id="saveState" role="status"><i></i> 已自动保存</div>
+    </div>
+    <div class="toolbar" aria-label="编辑工具栏">
+      <div class="history-controls" aria-label="编辑历史">
+        <button class="icon-btn" id="undoBtn" title="撤销" aria-label="撤销" disabled>↶</button>
+        <button class="icon-btn" id="redoBtn" title="重做" aria-label="重做" disabled>↷</button>
+      </div>
+      <button class="ghost-btn" id="previewBtn">预览</button>
+      <button class="primary-btn" id="exportBtn">导出</button>
+      <details class="project-menu" id="editorProjectMenu">
+        <summary title="项目操作" aria-label="项目操作">⋯</summary>
+        <div class="project-menu-actions" id="editorProjectActions">
+          <button type="button" id="saveProjectBtn" title="Ctrl / Command + S">保存项目</button>
+          <button type="button" id="checkBtn">页面检查</button>
+          <button type="button" id="publishBtn">版本历史</button>
+          <button type="button" id="storageMenuBtn">存储空间与清理</button>
+          <button type="button" id="clearBtn">清空当前页面</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="editor-viewbar">
+    <div class="editor-view-context">
+      <button class="editor-panel-toggle" id="resourcesToggle" type="button" aria-controls="editorResources" aria-expanded="false">素材</button>
+      <span id="editorPageName"></span>
+    </div>
+    <div class="device-switch" role="group" aria-label="画布尺寸">
+      <button class="icon-btn active" data-device="desktop" title="桌面视图" aria-label="桌面视图" aria-pressed="true">桌面</button>
+      <button class="icon-btn" data-device="tablet" title="平板视图" aria-label="平板视图" aria-pressed="false">平板</button>
+      <button class="icon-btn" data-device="mobile" title="手机视图" aria-label="手机视图" aria-pressed="false">手机</button>
+    </div>
+    <div class="editor-view-actions">
+      <span class="zoom-control"><button id="zoomOutBtn" title="缩小画布" aria-label="缩小画布">−</button><span id="zoomLabel">100%</span><button id="zoomInBtn" title="放大画布" aria-label="放大画布">＋</button></span>
+      <button class="editor-panel-toggle" id="inspectorToggle" type="button" aria-label="属性" aria-controls="editorInspector" aria-expanded="false">属性</button>
+    </div>
+  </div>
+  <div class="editor-modebar" role="toolbar" aria-label="画布交互模式">
+    <div class="editor-mode-switch" role="group" aria-label="鼠标模式" aria-describedby="editorModeStatus">
+      <button type="button" id="editModeBtn" data-editor-mode="edit" aria-pressed="true" aria-keyshortcuts="Control+Shift+M Meta+Shift+M" title="编辑模式：点击选择，双击编辑文字（Ctrl / ⌘ + Shift + M 切换）"><span aria-hidden="true">↖</span> 编辑</button>
+      <button type="button" id="browseModeBtn" data-editor-mode="browse" aria-pressed="false" tabindex="-1" aria-keyshortcuts="Control+Shift+M Meta+Shift+M" title="浏览模式：滚动、锚点、折叠与原生表单可交互；不执行脚本，不发送表单"><span aria-hidden="true">☝</span> 浏览</button>
+    </div>
+    <p id="editorModeStatus" role="status" aria-live="polite" aria-atomic="true">编辑模式 · 点击选择元素，双击编辑文字</p>
+    <kbd class="editor-mode-shortcut" title="Ctrl / Command + Shift + M">Ctrl/⌘ ⇧ M</kbd>
+  </div>
+  <div class="storage-alert-banner" id="storageAlertBanner" role="alert" hidden>
+    <span>本机存储空间不足，当前修改暂留在内存中，请勿刷新页面。</span>
+    <div class="storage-alert-actions">
+      <button type="button" id="storageAlertBackupBtn">立即导出项目备份</button>
+      <button type="button" id="storageAlertManageBtn">清理存储空间</button>
+    </div>
+  </div>
+  <main class="workspace">
+    <aside class="left-panel panel" id="editorResources" aria-label="素材与页面">
+      <button class="editor-panel-close" type="button" data-close-panel="resources" aria-label="关闭素材面板">×</button>
+      <div class="panel-head">
+        <div><span class="eyebrow">BLOCKS</span><h2>添加模块</h2></div>
+        <span class="step-chip">拖入画布</span>
+      </div>
+      <div class="side-tabs" role="tablist" aria-label="编辑资源">
+        <button class="active" data-left-tab="blocks" role="tab">元素</button><button data-left-tab="modules" role="tab">模块</button><button data-left-tab="pages" role="tab">页面</button><button data-left-tab="layers" role="tab">图层</button><button data-left-tab="assets" role="tab">素材</button>
+      </div>
+      <div class="left-tab-panel" data-left-panel="blocks">
+      <div class="search-wrap"><span>⌕</span><input id="blockSearch" placeholder="搜索标题、图片、按钮…" /></div>
+
+      <section class="ai-box">
+        <div class="ai-title"><span class="spark">✦</span><strong>一句话生成模块</strong><span class="local-tag">演示版</span></div>
+        <textarea id="aiPrompt" rows="3" placeholder="例如：生成一个三档价格方案，要突出专业版"></textarea>
+        <button id="generateBtn"><span>生成并添加</span><kbd>⌘ ↵</kbd></button>
+        <p>可试：价格、团队、常见问题、联系方式、首屏</p>
+      </section>
+
+      <div class="block-group">
+        <div class="group-title"><span>基础元素</span><small>点击或拖拽添加</small></div>
+        <div class="block-grid" id="basicBlocks">
+          <button class="block-card" draggable="true" data-type="heading"><b>Aa</b><span>标题</span></button>
+          <button class="block-card" draggable="true" data-type="text"><b>≡</b><span>正文</span></button>
+          <button class="block-card" draggable="true" data-type="button"><b>↗</b><span>按钮</span></button>
+          <button class="block-card" draggable="true" data-type="image"><b>▧</b><span>图片</span></button>
+          <button class="block-card" draggable="true" data-type="card"><b>▤</b><span>卡片</span></button>
+          <button class="block-card" draggable="true" data-type="divider"><b>—</b><span>分割线</span></button>
+          <button class="block-card" draggable="true" data-type="badge"><b>●</b><span>标签</span></button>
+          <button class="block-card" draggable="true" data-type="icon"><b>✦</b><span>图标</span></button>
+          <button class="block-card" draggable="true" data-type="quote"><b>“</b><span>引用</span></button>
+          <button class="block-card" draggable="true" data-type="input"><b>⌨</b><span>输入框</span></button>
+          <button class="block-card" draggable="true" data-type="link"><b>↗</b><span>链接</span></button>
+          <button class="block-card" draggable="true" data-type="stats"><b>98</b><span>数据指标</span></button>
+          <button class="block-card" draggable="true" data-type="columns"><b>▥</b><span>双栏布局</span></button>
+          <button class="block-card" draggable="true" data-type="container"><b>□</b><span>普通容器</span></button>
+          <button class="block-card" draggable="true" data-type="grid"><b>▦</b><span>多栏网格</span></button>
+          <button class="block-card" draggable="true" data-type="navbar"><b>☰</b><span>导航栏</span></button>
+          <button class="block-card" draggable="true" data-type="footer"><b>⌄</b><span>页脚</span></button>
+          <button class="block-card" draggable="true" data-type="spacer"><b>↕</b><span>留白</span></button>
+        </div>
+      </div>
+
+      <div class="block-group templates">
+        <div class="group-title"><span>整页模板</span><small>一键换稿</small></div>
+        <button class="template-card" data-template="startup"><i class="thumb startup-thumb"></i><span><strong>项目官网</strong><small>产品展示 · 介绍</small></span><em>使用</em></button>
+        <button class="template-card" data-template="portfolio"><i class="thumb portfolio-thumb"></i><span><strong>个人作品集</strong><small>设计 · 摄影</small></span><em>使用</em></button>
+        <button class="template-card" data-template="research"><i class="thumb research-thumb"></i><span><strong>专题方案</strong><small>方法 · 成果展示</small></span><em>使用</em></button>
+        <button class="template-card" data-template="community"><i class="thumb community-thumb"></i><span><strong>品牌故事</strong><small>案例 · 实践介绍</small></span><em>使用</em></button>
+        <button class="template-card" data-template="event"><i class="thumb event-thumb"></i><span><strong>专题活动</strong><small>报名 · 日程页</small></span><em>使用</em></button>
+      </div>
+      </div>
+      <div class="left-tab-panel" data-left-panel="modules" hidden><div class="panel-empty"><strong>完整模块</strong><p>可直接把可编辑的业务区块插入画布。</p></div><div class="module-list" id="moduleList"></div></div>
+      <div class="left-tab-panel" data-left-panel="pages" hidden><div class="side-section-title"><strong>网站页面</strong><button id="addPageBtn" class="mini-primary">＋ 新建</button></div><div id="pageList" class="page-list"></div><section class="page-settings"><strong>当前页面设置</strong><label class="field"><span>页面标题</span><input id="pageTitleInput" maxlength="70"></label><label class="field"><span>页面路径</span><input id="pagePathInput" maxlength="80" placeholder="/about"></label><label class="field"><span>页面描述</span><textarea id="pageDescriptionInput" maxlength="180" rows="3" placeholder="用于搜索摘要与分享说明"></textarea></label></section></div>
+      <div class="left-tab-panel" data-left-panel="layers" hidden><div class="side-section-title"><strong>页面图层</strong><small>同级拖动排序</small></div><div id="layerList" class="layer-list"></div></div>
+      <div class="left-tab-panel" data-left-panel="assets" hidden><div class="side-section-title"><strong>项目素材</strong><label class="mini-primary">上传<input id="assetUpload" type="file" accept="image/*" multiple hidden></label></div><div id="assetList" class="asset-list"></div><p class="panel-empty">上传的图片会保存在当前项目，可随时替换图片元素。</p></div>
+    </aside>
+
+    <section class="stage-area">
+      <div class="canvas-shell" id="canvasShell">
+        <div class="canvas" id="canvas" data-device="desktop" tabindex="0" aria-label="网站编辑画布"></div>
+      </div>
+      <nav class="canvas-nav" aria-label="画布浏览">
+        <button id="scrollTopBtn" title="回到页面顶部" aria-label="回到页面顶部">↑</button>
+        <span id="pagePosition">0%</span>
+        <button id="scrollBottomBtn" title="前往页面底部" aria-label="前往页面底部">↓</button>
+      </nav>
+      <div class="selection-tools" id="selectionTools" hidden aria-label="元素自由布局工具">
+        <button class="move-handle" id="moveHandle" title="拖动以自由移动" aria-label="拖动以自由移动">✥</button>
+        <button class="resize-handle" id="resizeHandle" title="拖动以调整大小" aria-label="拖动以调整大小">↘</button>
+      </div>
+      <div class="drop-hint" id="dropHint">松手，把模块放在这里</div>
+    </section>
+
+    <button class="editor-panel-backdrop" type="button" aria-label="关闭当前面板" tabindex="-1" hidden></button>
+    <aside class="right-panel panel" id="editorInspector" aria-label="属性面板">
+      <button class="editor-panel-close" type="button" data-close-panel="inspector" aria-label="关闭属性面板">×</button>
+      <div class="panel-head compact"><div><span class="eyebrow">INSPECTOR</span><h2>样式设置</h2></div><button class="icon-btn" id="deleteBtn" title="删除所选模块" aria-label="删除所选模块">⌫</button></div>
+      <div class="empty-inspector" id="emptyInspector"><span>◇</span><strong>选择画布中的模块</strong><p>点击任意内容，就能在这里修改文字、颜色与间距。</p></div>
+      <form id="inspector" hidden>
+        <div class="inspector-tabs" role="tablist"><button class="active" data-inspector-tab="basic">基础</button><button data-inspector-tab="layout">布局</button><button data-inspector-tab="style">样式</button><button data-inspector-tab="responsive">响应式</button><button data-inspector-tab="advanced">高级</button></div>
+        <div class="selection-name"><span>当前选中</span><strong id="selectionName">模块</strong></div>
+        <label class="field" id="contentField"><span>文字内容</span><textarea id="contentInput" rows="3"></textarea></label>
+        <label class="field" id="linkField"><span>链接地址</span><input id="linkInput" placeholder="https:// 或 #锚点" /></label>
+        <div class="field"><span>文字对齐</span><div class="segment" id="alignControl"><button type="button" data-value="left">左</button><button type="button" data-value="center">中</button><button type="button" data-value="right">右</button></div></div>
+        <div class="split-fields">
+          <label class="field"><span>文字颜色</span><span class="color-input"><input type="color" id="colorInput" value="#162033" /><input id="colorText" value="#162033" maxlength="7" /></span></label>
+          <label class="field"><span>背景颜色</span><span class="color-input"><input type="color" id="bgInput" value="#ffffff" /><input id="bgText" value="#ffffff" maxlength="7" /></span></label>
+        </div>
+        <label class="field range-field"><span>字号 <output id="fontSizeOut">16px</output></span><input type="range" id="fontSizeInput" min="12" max="72" value="16" /></label>
+        <div class="field"><span>字重</span><div class="segment" id="fontWeightControl"><button type="button" data-value="400">常规</button><button type="button" data-value="600">中等</button><button type="button" data-value="800">加粗</button></div></div>
+        <label class="field range-field"><span>行高 <output id="lineHeightOut">1.5</output></span><input type="range" id="lineHeightInput" min="1" max="2.4" step="0.1" value="1.5" /></label>
+        <label class="field range-field"><span>内边距 <output id="paddingOut">16px</output></span><input type="range" id="paddingInput" min="0" max="80" value="16" /></label>
+        <label class="field range-field"><span>圆角 <output id="radiusOut">12px</output></span><input type="range" id="radiusInput" min="0" max="48" value="12" /></label>
+        <div class="layout-editor">
+          <div class="field-title"><span>自由布局</span><small>拖动左上角移动，右下角缩放</small></div>
+          <div class="number-grid">
+            <label><span>X</span><input type="number" id="positionXInput" value="0" step="1" /></label>
+            <label><span>Y</span><input type="number" id="positionYInput" value="0" step="1" /></label>
+            <label><span>宽</span><input type="number" id="elementWidthInput" min="24" step="1" /></label>
+            <label><span>高</span><input type="number" id="elementHeightInput" min="16" step="1" /></label>
+          </div>
+          <button type="button" class="reset-layout-btn" id="resetLayoutBtn">恢复原始位置与自适应尺寸</button>
+        </div>
+        <div class="responsive-editor">
+          <div class="field-title"><span>当前设备覆盖</span><small id="responsiveState">桌面基础样式</small></div>
+          <label class="field"><span>在当前设备隐藏</span><input id="hideOnDevice" type="checkbox" /></label>
+          <button type="button" class="reset-layout-btn" id="resetResponsiveBtn">恢复继承桌面样式</button>
+          <button type="button" class="reset-layout-btn" id="optimizeMobileBtn">自动优化手机布局</button>
+        </div>
+        <div class="advanced-editor">
+          <label class="field"><span>元素名称</span><input id="elementLabelInput" maxlength="40" /></label>
+          <label class="field"><span>元素 ID</span><input id="elementIdInput" maxlength="50" /></label>
+          <label class="field"><span>自定义类名</span><input id="customClassInput" maxlength="60" /></label>
+          <div class="layer-actions layer-actions-four"><button type="button" id="lockBtn">锁定</button><button type="button" id="hideBtn">隐藏</button><button type="button" id="frontBtn">置于顶层</button><button type="button" id="backBtn">置于底层</button></div>
+        </div>
+        <div class="image-editor" id="imageField" hidden>
+          <div class="field image-actions"><span>替换图片</span><label class="upload-button">上传本地照片<input id="imageUpload" type="file" accept="image/*" /></label><small>自动优化至适合网页的大小，最大 8MB</small></div>
+          <label class="field"><span>图片说明（有助无障碍与搜索）</span><input id="imageAltInput" placeholder="例如：团队在会议室讨论产品方案" /></label>
+          <label class="field range-field"><span>图片宽度 <output id="imageWidthOut">100%</output></span><input type="range" id="imageWidthInput" min="20" max="100" value="100" /></label>
+          <label class="field range-field"><span>图片高度 <output id="imageHeightOut">320px</output></span><input type="range" id="imageHeightInput" min="120" max="720" step="10" value="320" /></label>
+          <div class="field"><span>图片比例</span><select id="imageRatioInput"><option value="free">自由尺寸</option><option value="1/1">1 : 1</option><option value="4/3">4 : 3</option><option value="16/9">16 : 9</option><option value="3/2">3 : 2</option></select></div>
+          <div class="field"><span>裁切方式</span><div class="segment" id="imageFitControl"><button type="button" data-value="cover">铺满裁切</button><button type="button" data-value="contain">完整显示</button></div></div>
+          <div class="field"><span>水平位置</span><div class="segment" id="imagePositionControl"><button type="button" data-value="left">左</button><button type="button" data-value="center">中</button><button type="button" data-value="right">右</button></div></div>
+          <label class="field range-field"><span>画面焦点 <output id="imageFocusOut">50%</output></span><input type="range" id="imageFocusInput" min="0" max="100" value="50" /></label>
+          <button type="button" class="reset-image-btn" id="resetImageBtn">恢复图片默认尺寸</button>
+        </div>
+        <div class="layer-actions"><button type="button" id="moveUpBtn">上移</button><button type="button" id="moveDownBtn">下移</button><button type="button" id="duplicateBtn">复制</button></div>
+      </form>
+      <div class="tips-card"><span>小白提示</span><p>选中元素后拖动左上角 ✥ 可自由移动，拖动右下角 ↘ 可调整大小；方向键也能微调位置。</p></div>
+    </aside>
+  </main>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="previewDialog" class="preview-dialog">
+    <div class="dialog-bar"><div><span class="live-dot"></span><strong>实时预览</strong></div><div><button id="openNewBtn">新窗口打开</button><button class="dialog-close" aria-label="关闭预览">×</button></div></div>
+    <iframe id="previewFrame" title="网站预览" sandbox=""></iframe>
+  </dialog>
+
+  <dialog id="exportDialog" class="export-dialog">
+    <button class="dialog-close floating" aria-label="关闭导出窗口">×</button>
+    <span class="success-icon">✓</span>
+    <h2>前端文件已准备好</h2>
+    <p>导出前会检查页面路径、内部链接和常见无障碍问题。导入项目的 JavaScript 默认不会被导出。</p>
+    <div class="export-list"><span>index.html</span><span>styles.css</span><span>script.js</span><span>README.md</span></div>
+    <button class="primary-btn wide" id="downloadZipBtn">下载 ZIP 项目包</button>
+    <button class="text-btn" id="downloadHtmlBtn">或下载单文件 HTML</button>
+  </dialog>
+
+  <dialog id="createProjectDialog" class="create-dialog"><form method="dialog" id="createProjectForm"><button class="dialog-close floating" value="cancel" aria-label="关闭创建窗口">×</button><span class="eyebrow">NEW PROJECT</span><h2>创建一个新项目</h2><label class="field"><span>项目名称</span><input id="newProjectName" maxlength="40" placeholder="例如：星海产品官网" required /></label><div class="create-options" id="createOptions"><button type="button" class="create-option active" data-create-mode="blank"><b>◇</b><strong>空白页面</strong><small>从基础元素开始搭建</small></button><button type="button" class="create-option" data-create-mode="startup"><b>▤</b><strong>项目官网模板</strong><small>适合产品与项目展示</small></button><button type="button" class="create-option" data-create-mode="portfolio"><b>◫</b><strong>作品集模板</strong><small>适合个人展示</small></button><button type="button" class="create-option" data-create-mode="research"><b>⌁</b><strong>专题方案模板</strong><small>适合方案与成果展示</small></button><button type="button" class="create-option" data-create-mode="community"><b>◎</b><strong>品牌故事模板</strong><small>适合案例与专题介绍</small></button><button type="button" class="create-option" data-create-mode="event"><b>◷</b><strong>专题活动模板</strong><small>适合招募和活动页</small></button><button type="button" class="create-option" data-create-mode="ai"><b>✦</b><strong>一句话生成</strong><small>用描述生成初始模块</small></button></div><label class="field" id="createAiField" hidden><span>描述你的网站</span><textarea id="createAiPrompt" rows="3" placeholder="例如：一个简洁的产品介绍与团队展示官网"></textarea></label><div class="template-preview" id="templatePreview">桌面预览：选择模板后将生成可继续编辑的完整页面</div><button class="primary-btn wide" id="createProjectSubmit" value="default">创建并开始编辑</button></form></dialog>
+
+  <dialog id="confirmDialog" class="confirm-dialog"><form method="dialog"><h2 id="confirmTitle">确认操作</h2><p id="confirmText"></p><div><button value="cancel" class="ghost-btn">取消</button><button value="confirm" class="danger-btn" id="confirmAction">确认删除</button></div></form></dialog>
+  <dialog id="onboardingDialog" class="onboarding-dialog"><form method="dialog"><span class="success-icon">✦</span><h2>欢迎来到界筑</h2><ol><li>从左侧添加元素、布局或完整模块。</li><li>选中后拖动左上角移动，右下角调整大小。</li><li>右侧可以修改内容、布局、样式和设备覆盖。</li><li>顶部随时预览、检查、保存和导出。</li></ol><label><input id="skipOnboarding" type="checkbox" /> 下次不再显示</label><button class="primary-btn wide" value="done">开始搭建</button></form></dialog>
+  <dialog id="issueDialog" class="issue-dialog"><form method="dialog"><button class="dialog-close floating" value="close" aria-label="关闭检查结果">×</button><span class="eyebrow">PAGE CHECK</span><h2>页面检查</h2><p id="issueSummary">正在检查…</p><div id="issueList" class="issue-list"></div><button class="primary-btn wide" value="close">继续编辑</button></form></dialog>
+
+  <dialog id="versionDialog" class="version-dialog"><button class="dialog-close floating" aria-label="关闭版本中心">×</button><span class="eyebrow">VERSION HISTORY</span><h2>版本中心</h2><p>保存关键节点，之后可以恢复。版本只保存在当前浏览器，请配合项目备份使用。</p><label class="field"><span>版本备注</span><input id="versionNoteInput" maxlength="80" placeholder="例如：上线前最终版"></label><button class="primary-btn wide" id="saveVersionBtn">保存当前版本</button><div id="versionList" class="version-list"></div></dialog>
+
+  <dialog id="storageDialog" class="storage-dialog"><button class="dialog-close floating" aria-label="关闭存储管理">×</button><span class="eyebrow">LOCAL STORAGE</span><h2>本机存储空间管理</h2><p id="storageSummary">正在统计存储占用…</p><div class="storage-track storage-dialog-track" id="storageDialogBar"><i></i></div><div class="storage-actions"><button type="button" class="primary-btn" id="storageBackupAllBtn">备份全部项目</button><button type="button" class="ghost-btn" id="storagePruneAssetsBtn">清理未引用素材</button><button type="button" class="ghost-btn" id="storageTrimVersionsBtn">精简旧版本</button><button type="button" class="ghost-btn" id="storageClearDraftBtn">清理暂存草稿</button></div><div class="storage-breakdown" id="storageBreakdown"></div></dialog>
+
+  <script type="module" src="app-runtime.js?v=97778a21"></script>
+</body>
+</html>

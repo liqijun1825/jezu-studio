@@ -1,0 +1,20 @@
+[hidden]{display:none!important}
+.grid-properties{padding:14px;margin:12px 0;border:1px solid #b9ddd3;border-radius:12px;background:#f4fbf8}
+.grid-help{font-size:12px;color:#53697a;line-height:1.6}
+.grid-actions{display:flex;gap:6px;margin:8px 0}
+.grid-item-list{max-height:260px;overflow:auto;margin-top:12px}
+.grid-item-row{display:grid;grid-template-columns:minmax(70px,1fr) 26px 26px 36px 36px;gap:3px;margin:6px 0}
+.grid-item-row button{font-size:11px;padding:6px 2px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid-properties button:disabled{opacity:.45;cursor:not-allowed}
+.material-groups .group-title{margin-top:20px}
+.block-card:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #168b6f;outline-offset:3px}
+.canvas[data-device=tablet] .jz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.canvas[data-device=mobile] .jz-grid,.canvas[data-device=mobile] .jz-gallery,.canvas[data-device=mobile] .feature-grid,.canvas[data-device=mobile] .plain-columns{grid-template-columns:1fr}
+.canvas[data-device=mobile] .jz-material{margin:16px;padding:20px}
+.canvas .web-node[data-locked=true]{cursor:not-allowed}
+.canvas .web-node[contenteditable=true]{cursor:text;outline:2px solid #168b6f}
+.canvas .jz-material{overflow-wrap:anywhere}
+.canvas-shell{overscroll-behavior:contain}
+.canvas{transition:none}
+.layer-row strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
