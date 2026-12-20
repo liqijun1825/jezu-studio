@@ -1,0 +1,110 @@
+/* Jezu chrome. The editable document deliberately uses its own palette. */
+:root {
+  --ui-font: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --paper: #fff;
+  --base: #f6f7fb;
+  --subtle: #fafbfe;
+  --lift: #fff;
+  --hover: #eef1f6;
+  --stroke: #e3e6ef;
+  --outline: #d5d9e5;
+  --fg: #171d2c;
+  --body: #394358;
+  --dim: #626d82;
+  --hint: #657086;
+  --brand: #3958e8;
+  --brand-hover: #2e46ca;
+  --blue: #304dd2;
+  --tint: #ebefff;
+  --tint-hover: #e0e7ff;
+  --tint-border: #c9d4fc;
+  --success: #0d795b;
+  --success-bg: #e3f6ef;
+  --warn: #955504;
+  --warn-bg: #fff4de;
+  --danger: #bf3545;
+  --danger-bg: #fff0f1;
+  --focus: #4266f2;
+  --grid-dot: #dce0ee;
+  --overlay: #0c142c59;
+  --small-shadow: 0 2px 4px #1a234008, 0 1px 2px #1a234006;
+  --shadow: 0 4px 12px #1c284809, 0 15px 35px -12px #17275420;
+  --popover-shadow: 0 3px 10px #151d370e, 0 18px 60px -16px #14244940;
+  --blue-shadow: 0 1px 3px #1232a91c, inset 0 1px #ffffff28;
+  --radius: 10px;
+  --round: 16px;
+  color-scheme: light;
+}
+:root[data-skin=dark] {
+  --paper: #191d28;
+  --base: #10131b;
+  --subtle: #151923;
+  --lift: #202533;
+  --hover: #292f40;
+  --stroke: #2b3141;
+  --outline: #3c4458;
+  --fg: #f2f4fc;
+  --body: #d4daea;
+  --dim: #adb6cd;
+  --hint: #98a3bd;
+  --brand: #4b63ea;
+  --brand-hover: #5a71f5;
+  --blue: #a7b7ff;
+  --tint: #252f55;
+  --tint-hover: #303f74;
+  --tint-border: #3c5091;
+  --success: #6adbb4;
+  --success-bg: #153b34;
+  --warn: #f4bc66;
+  --warn-bg: #402e17;
+  --danger: #ff91a0;
+  --danger-bg: #441f30;
+  --focus: #8ca2ff;
+  --grid-dot: #2a3145;
+  --overlay: #050715aa;
+  --small-shadow: 0 1px 3px #0002;
+  --shadow: 0 6px 24px #0003;
+  --popover-shadow: 0 14px 60px -8px #0008;
+  color-scheme: dark;
+}
+::selection { background-color: #6784ff42; }
+.jezu-mark { width:34px; height:34px; flex:none; display:inline-block; vertical-align:middle; background:center/contain no-repeat url(jezu.svg?v=c5126b79); }
+[data-theme-switch] .sun, [data-skin=dark] [data-theme-switch] .moon {display:none}
+[data-skin=dark] [data-theme-switch] .sun {display:block}
+@media(prefers-reduced-motion:reduce){
+  *, *::before, *::after { transition-duration:0s!important; animation-duration:.001ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; }
+}
+@media(forced-colors:active){
+  :focus-visible{outline:2px solid Highlight!important}
+  button[aria-pressed=true],button[aria-selected=true],button.active{border:2px solid Highlight!important}
+}
+
+/* The same cover artwork is used in the workbench, dashboard and inspector. */
+.edition-cover {
+  position:relative; isolation:isolate; overflow:hidden; display:block; width:100%; aspect-ratio:1.55;
+  container-type:inline-size; font-family:Arial,"Microsoft YaHei",sans-serif; color:#152344; background:#edf1ff;
+  border-radius:var(--cover-radius,10px); line-height:1; font-style:normal; text-align:left;
+}
+.edition-cover::before,.edition-cover::after {position:absolute; display:block; content:""; pointer-events:none}
+.edition-cover::before {font-weight:700; font-size:11cqw; letter-spacing:-.065em; z-index:1}
+.edition-cover::after {background-position:center; background-repeat:no-repeat; background-size:cover; inset:0; transition:transform .32s ease}
+button:hover .edition-cover::after {transform:scale(1.04)}
+.edition-cover[data-cover=startup] {background:linear-gradient(120deg,#edf2ff,#ccdbff)}
+.edition-cover[data-cover=startup]::before {content:"Flowkit.";left:7%;top:40%;font-size:13cqw}
+.edition-cover[data-cover=startup]::after {background-image:url(fold.webp?v=c5126b79);width:66%;height:104%;left:47%;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse closest-side,#000 76%,transparent 101%)}
+.edition-cover[data-cover=portfolio] {background:#f7f3ea}
+.edition-cover[data-cover=portfolio]::before {content:"Forma®";left:6%;top:8%;font-size:9.5cqw;color:#231c14;font-weight:500}
+.edition-cover[data-cover=portfolio]::after {background-image:url(atrium.webp?v=c5126b79);inset:29% 6% 9%}
+.edition-cover[data-cover=community]::before {content:"山间集";inset:0;display:grid;place-items:center;text-indent:.24em;letter-spacing:.24em;color:#fff;font:500 11cqw/1 "Songti SC",SimSun,serif;text-shadow:0 2px 12px #172e24cc}
+.edition-cover[data-cover=community]::after {background-image:linear-gradient(#17372226,#0c271b70),url(mist.webp?v=c5126b79)}
+.edition-cover[data-cover=research] {background:#162a30;color:#deff8d}
+.edition-cover[data-cover=research]::before {content:"Fieldwork";left:7%;top:11%;letter-spacing:-.05em}
+.edition-cover[data-cover=research]::after {inset:19% 7% 10%;background:repeating-linear-gradient(90deg,#b5e799 0 5%,transparent 5% 7.7%);clip-path:polygon(0 62%,20% 33%,43% 61%,52% 21%,72% 44%,100% 0,100% 100%,0 100%)}
+.edition-cover[data-cover=event] {background:#ff653b;color:#181421}
+.edition-cover[data-cover=event]::before {content:"OFFSET";font-weight:900;font-size:13cqw;left:6%;bottom:10%}
+.edition-cover[data-cover=event]::after {inset:-25% -4% auto auto; width:66%; aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle closest-side,#241714 0 5%,transparent 5.4% 9.8%);transform:skew(-9deg)}
+button:hover .edition-cover[data-cover=event]::after {transform:skew(-9deg) scale(1.06)}
+.edition-cover[data-cover=blank],.edition-cover[data-cover=ai] {background:radial-gradient(var(--outline) .9px,transparent 1px) center/12px 12px,var(--subtle);border:1px dashed var(--outline)}
+.edition-cover[data-cover=blank]::before,.edition-cover[data-cover=ai]::before {inset:0;display:grid;place-items:center;content:"+";color:var(--blue);font-weight:400;font-size:18cqw}
+.edition-cover[data-cover=ai]::before {content:"✦"}

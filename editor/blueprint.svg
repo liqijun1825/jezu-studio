@@ -1,0 +1,57 @@
+<svg viewBox="0 0 432 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tile" x1="0" x2=".9" y2=".72">
+      <stop stop-color="#8DAAFF"/><stop offset=".54" stop-color="#4A6EFF"/><stop offset="1" stop-color="#2741D7"/>
+    </linearGradient>
+    <linearGradient id="rim"><stop stop-color="#6B8CFB"/><stop offset=".45" stop-color="#3960F3"/><stop offset="1" stop-color="#1934C2"/></linearGradient>
+    <linearGradient id="glass" x2=".9" y2=".65"><stop stop-color="#EFF7FF"/><stop offset="1" stop-color="#99B7FC"/></linearGradient>
+    <linearGradient id="page" x2=".65" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#EFF5FF"/></linearGradient>
+    <linearGradient id="block"><stop stop-color="#CFDDFF"/><stop offset="1" stop-color="#A7C1FF"/></linearGradient>
+    <linearGradient id="pointer" x2=".8" y2="1"><stop stop-color="#719EFF"/><stop offset=".55" stop-color="#395AF5"/><stop offset="1" stop-color="#2332B4"/></linearGradient>
+    <filter id="shadow" x="-40%" y="-80%" width="180%" height="300%"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="small" x="-50%" y="-80%" width="200%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+    <rect id="sheet" width="180" height="124" rx="10"/>
+    <g id="guides" stroke="#7D99F8" stroke-width="1" opacity=".45" stroke-dasharray="4 4">
+      <path d="M51 204 344 38M21 140 247 11M141 264 423 105M30 100 315 265M103 65l293 168M223 11l172 99"/>
+    </g>
+    <path id="star" d="M0-13C1-3 3-1 12 0 3 1 1 3 0 13-1 3-3 1-12 0-3-1-1-3 0-13Z"/>
+  </defs>
+  <use href="#guides"/>
+  <g stroke="#819FF9" stroke-dasharray="3 4">
+    <path d="M87 93v80M218 19v82M253 192v69M378 112v77"/>
+  </g>
+  <g transform="matrix(.89 .485 -.96 .54 215 32)">
+    <use href="#sheet" x="89" y="90" fill="#3457E2" opacity=".24" filter="url(#shadow)"/>
+    <use href="#sheet" x="71" y="66" fill="url(#rim)"/>
+    <use href="#sheet" x="65" y="61" fill="url(#tile)" stroke="#5783FA"/>
+    <use href="#sheet" x="43" y="40" fill="#102BC0" opacity=".45" filter="url(#shadow)"/>
+    <use href="#sheet" x="41" y="38" fill="#85A5FE"/>
+    <use href="#sheet" x="37" y="34" fill="url(#glass)" stroke="white" stroke-width="1.5" opacity=".95"/>
+    <use href="#sheet" x="17" y="16" fill="#4163D5" opacity=".5" filter="url(#shadow)"/>
+    <use href="#sheet" x="4" y="4" fill="#D0DFFD" stroke="#B9CDFE"/>
+    <use href="#sheet" fill="url(#page)" stroke="white" stroke-width="2"/>
+    <g fill="#8FAAFF"><circle cx="13" cy="10" r="2.6"/><circle cx="21" cy="10" r="2.6"/><circle cx="29" cy="10" r="2.6"/></g>
+    <path d="M0 20h180" stroke="#D6E0FB" stroke-width="1.5"/>
+    <rect x="12" y="30" width="156" height="56" rx="5" fill="url(#tile)"/>
+    <path d="m93 86 30-32a4 4 0 0 1 6 0l30 32" fill="#95BBFF"/>
+    <path d="m122 86 24-25a4 4 0 0 1 6 0l16 17v3a5 5 0 0 1-5 5" fill="#B3D2FF"/>
+    <circle cx="143" cy="47" r="6" fill="#E0EBFF"/>
+    <rect x="23" y="43" width="52" height="6" rx="3" fill="#fff"/>
+    <rect x="23" y="56" width="67" height="3.7" rx="1.85" fill="#B6CBFF"/>
+    <rect x="23" y="64" width="38" height="3.7" rx="1.85" fill="#B6CBFF"/>
+    <g fill="url(#block)"><rect x="12" y="94" width="47" height="20" rx="4"/><rect x="66" y="94" width="47" height="20" rx="4"/><rect x="120" y="94" width="47" height="20" rx="4"/></g>
+    <path d="M-8-8H188V132H-8Z" stroke="#597EFF" stroke-width="1"/>
+    <g fill="white" stroke="#547DFD" stroke-width="1.5">
+      <rect x="-11" y="-11" width="6" height="6"/><rect x="185" y="-11" width="6" height="6"/>
+      <rect x="-11" y="129" width="6" height="6"/><rect x="185" y="129" width="6" height="6"/>
+    </g>
+  </g>
+  <g transform="translate(301 139) rotate(-8)">
+    <path d="M0 0 44 35 22 37 7 52Z" fill="#1833AC" opacity=".32" filter="url(#small)" transform="translate(3 8)"/>
+    <path d="M0 0 44 35 22 37 7 52Z" fill="url(#pointer)" stroke="white" stroke-linejoin="round" stroke-width="3.5"/>
+  </g>
+  <use href="#star" x="348" y="57" fill="#4B6AFF"/>
+  <use href="#star" x="94" y="210" fill="#95AAFF"/>
+  <use href="#star" transform="translate(363 42) scale(.54)" fill="#829BFF"/>
+  <g fill="white" stroke="#6082FF" stroke-width="1.5"><circle cx="107" cy="73" r="3"/><circle cx="388" cy="169" r="3"/><circle cx="170" cy="238" r="3"/></g>
+</svg>
