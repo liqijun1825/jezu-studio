@@ -1,5 +1,5 @@
 // Only fixed UI icon names belong here; project content is never used as SVG.
-export const icon = (name, size = 17) => `<svg class="ui-icon" aria-hidden="true" focusable="false" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="controls.svg?v=c5126b79#${name}"></use></svg>`;
+export const icon = (name, size = 17) => `<svg class="ui-icon" aria-hidden="true" focusable="false" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="controls.svg?v=27d210f6#${name}"></use></svg>`;
 
 const materialIcons = {
   heading: 'Type', text: 'Text', button: 'MousePointerClick', image: 'Image', card: 'Square',

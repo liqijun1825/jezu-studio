@@ -2,7 +2,7 @@
  * 界筑本地存储容量分析与安全清理工具（纯只读计量 + 可控空间回收）。
  * 不依赖 DOM，可在浏览器与 Node 单元测试中直接运行。
  */
-import { STORAGE_KEY, isDraftKey } from './project-store.js?v=c5126b79';
+import { STORAGE_KEY, isDraftKey } from './project-store.js?v=27d210f6';
 
 export const WORKBENCH_KEY = 'jiezhu-agent-sessions-v1';
 export const STORAGE_BUDGET_BYTES = 5 * 1024 * 1024; // 常见浏览器单源 localStorage 约 5 MB 预算

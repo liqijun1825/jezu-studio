@@ -1,13 +1,13 @@
 /**
  * 界筑编辑器本地存储容量指示条、配额恢复横幅与「存储管理」弹窗。
  */
-import { escapeHtml } from './editor-export.js?v=c5126b79';
+import { escapeHtml } from './editor-export.js?v=27d210f6';
 import {
   formatBytes,
   measureStorageHealth,
   pruneUnusedAssets,
   trimProjectVersions
-} from './storage-health.js?v=c5126b79';
+} from './storage-health.js?v=27d210f6';
 
 export function setupStorageUI({
   repo,

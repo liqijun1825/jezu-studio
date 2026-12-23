@@ -1,10 +1,10 @@
 /**
  * 界筑编辑器页面构建、响应式样式导出、页面检查与 ZIP 打包模块。
  */
-import { buildImported, importedFiles } from './html-import.js?v=c5126b79';
-import { editionCss } from './studio-templates.js?v=c5126b79';
-import { materialCss } from './materials.js?v=c5126b79';
-import { analyzeRoutes, pageFilename, resolveInternalPage } from './project-validation.js?v=c5126b79';
+import { buildImported, importedFiles } from './html-import.js?v=27d210f6';
+import { editionCss } from './studio-templates.js?v=27d210f6';
+import { materialCss } from './materials.js?v=27d210f6';
+import { analyzeRoutes, pageFilename, resolveInternalPage } from './project-validation.js?v=27d210f6';
 
 export const escapeHtml = value =>
   String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

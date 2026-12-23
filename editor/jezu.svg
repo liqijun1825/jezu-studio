@@ -1,11 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 52 52" fill="none">
   <defs>
-    <linearGradient id="base" x1="5" y1="1" x2="35" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#6583ff"/><stop offset=".55" stop-color="#3855ec"/><stop offset="1" stop-color="#2639bc"/></linearGradient>
+    <linearGradient id="left" x1="8" y1="8" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8AB4FF"/>
+      <stop offset="1" stop-color="#4A6BFF"/>
+    </linearGradient>
+    <linearGradient id="main" x1="54" y1="10" x2="14" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#668AFF"/>
+      <stop offset=".48" stop-color="#4262F2"/>
+      <stop offset="1" stop-color="#3453DF"/>
+    </linearGradient>
+    <linearGradient id="facet" x1="42" y1="42" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#89B1FF"/>
+      <stop offset="1" stop-color="#5274FF"/>
+    </linearGradient>
+    <linearGradient id="core" x1="25" y1="25" x2="39" y2="39" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#76A4FF"/>
+      <stop offset="1" stop-color="#3958E8"/>
+    </linearGradient>
   </defs>
-  <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#base)"/>
-  <path fill="#b2c6ff" d="m8 25 12-6.5L32 25l-12 6.5z"/>
-  <path fill="#5778ff" d="m8 22 12-6.5L32 22l-12 6.5z"/>
-  <path fill="#eff4ff" d="M8 18.5 20 12l12 6.5L20 25z"/>
-  <path fill="#3a57e1" d="M8 15.4 20 9l12 6.4L20 22z"/>
-  <path fill="#fff" d="m8 14 12-6.5L32 14l-12 6.5L16.5 18.6l8.5-4.5-5-2.7-8.5 4.5z"/>
+  <path fill="url(#left)" d="M16 10h24l-8.5 8.5H20.5a2 2 0 0 0-2 2v11L10 40V16a6 6 0 0 1 6-6Z"/>
+  <path fill="url(#main)" d="M45.5 18.5 54 10v34a10 10 0 0 1-10 10H18l8.5-8.5H42a3.5 3.5 0 0 0 3.5-3.5V18.5Z"/>
+  <path fill="url(#facet)" d="M45.5 41.5 54 44c0 5.523-4.477 10-10 10l-2.5-8.5a3.5 3.5 0 0 0 4-4Z" fill-opacity=".6"/>
+  <rect x="27" y="27" width="10" height="10" rx="2.5" transform="rotate(45 32 32)" fill="url(#core)"/>
 </svg>

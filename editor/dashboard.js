@@ -1,12 +1,12 @@
-import {studioCatalog, prepareTemplate, previewEdition} from './studio-templates.js?v=c5126b79';
-import {icon} from './studio-icons.js?v=c5126b79';
-import {createBackup, salvageProjects} from './project-backup.js?v=c5126b79';
-import {escapeHtml, pageStyles, responsiveCss, downloadContent} from './editor-export.js?v=c5126b79';
-import {sanitizeNormalPageHtml} from './html-sanitize.js?v=c5126b79';
-import {buildImported} from './html-import.js?v=c5126b79';
-import {STORAGE_KEY} from './project-store.js?v=c5126b79';
-import {formatBytes, estimateProjectStats} from './storage-health.js?v=c5126b79';
-import {BROWSE_CSP} from './editor-mode.js?v=c5126b79';
+import {studioCatalog, prepareTemplate, previewEdition} from './studio-templates.js?v=27d210f6';
+import {icon} from './studio-icons.js?v=27d210f6';
+import {createBackup, salvageProjects} from './project-backup.js?v=27d210f6';
+import {escapeHtml, pageStyles, responsiveCss, downloadContent} from './editor-export.js?v=27d210f6';
+import {sanitizeNormalPageHtml} from './html-sanitize.js?v=27d210f6';
+import {buildImported} from './html-import.js?v=27d210f6';
+import {STORAGE_KEY} from './project-store.js?v=27d210f6';
+import {formatBytes, estimateProjectStats} from './storage-health.js?v=27d210f6';
+import {BROWSE_CSP} from './editor-mode.js?v=27d210f6';
 
 const $ = selector => document.querySelector(selector);
 const choices = [

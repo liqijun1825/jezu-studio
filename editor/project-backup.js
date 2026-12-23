@@ -1,4 +1,4 @@
-import { clone, makeId, normalizeProject, safeText } from './project-store.js?v=c5126b79';
+import { clone, makeId, normalizeProject, safeText } from './project-store.js?v=27d210f6';
 
 export const BACKUP_FORMAT = 'jiezhu-project-backup';
 export const BACKUP_VERSION = 1;

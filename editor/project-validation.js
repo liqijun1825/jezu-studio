@@ -1,4 +1,4 @@
-import { slugify } from './project-store.js?v=c5126b79';
+import { slugify } from './project-store.js?v=27d210f6';
 
 export function canonicalPath(value = '/') {
   const raw = String(value || '/').trim().split(/[?#]/)[0].replaceAll('\\', '/');
