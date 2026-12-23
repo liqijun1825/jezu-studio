@@ -69,7 +69,14 @@
   color-scheme: dark;
 }
 ::selection { background-color: #6784ff42; }
-.jezu-mark { width:34px; height:34px; flex:none; display:inline-block; vertical-align:middle; background:center/contain no-repeat url(jezu.svg?v=27d210f6); }
+.jezu-mark { width:34px; height:34px; flex:none; display:inline-block; vertical-align:middle; background:center/contain no-repeat url(jezu.svg?v=4f0a2e04); }
+.jezu-wordmark { display:inline-flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:3px; line-height:1; color:var(--fg); font-weight:700; min-width:0; user-select:none; }
+.jezu-wordmark.is-compact { gap:0; }
+.jezu-wordmark-cn { display:block; flex:none; width:auto; height:21px; color:inherit; }
+.jezu-wordmark.is-compact .jezu-wordmark-cn { height:18px; }
+.jezu-wordmark-dot { fill:var(--brand); }
+:root[data-skin=dark] .jezu-wordmark-dot { fill:#7899ff; }
+.jezu-wordmark-en { display:block; font:600 9.5px/1 var(--ui-font); letter-spacing:.38em; padding-left:1px; color:var(--dim); text-transform:uppercase; }
 [data-theme-switch] .sun, [data-skin=dark] [data-theme-switch] .moon {display:none}
 [data-skin=dark] [data-theme-switch] .sun {display:block}
 @media(prefers-reduced-motion:reduce){
@@ -92,12 +99,12 @@
 button:hover .edition-cover::after {transform:scale(1.04)}
 .edition-cover[data-cover=startup] {background:linear-gradient(120deg,#edf2ff,#ccdbff)}
 .edition-cover[data-cover=startup]::before {content:"Flowkit.";left:7%;top:40%;font-size:13cqw}
-.edition-cover[data-cover=startup]::after {background-image:url(fold.webp?v=27d210f6);width:66%;height:104%;left:47%;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse closest-side,#000 76%,transparent 101%)}
+.edition-cover[data-cover=startup]::after {background-image:url(fold.webp?v=4f0a2e04);width:66%;height:104%;left:47%;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse closest-side,#000 76%,transparent 101%)}
 .edition-cover[data-cover=portfolio] {background:#f7f3ea}
 .edition-cover[data-cover=portfolio]::before {content:"Forma®";left:6%;top:8%;font-size:9.5cqw;color:#231c14;font-weight:500}
-.edition-cover[data-cover=portfolio]::after {background-image:url(atrium.webp?v=27d210f6);inset:29% 6% 9%}
+.edition-cover[data-cover=portfolio]::after {background-image:url(atrium.webp?v=4f0a2e04);inset:29% 6% 9%}
 .edition-cover[data-cover=community]::before {content:"山间集";inset:0;display:grid;place-items:center;text-indent:.24em;letter-spacing:.24em;color:#fff;font:500 11cqw/1 "Songti SC",SimSun,serif;text-shadow:0 2px 12px #172e24cc}
-.edition-cover[data-cover=community]::after {background-image:linear-gradient(#17372226,#0c271b70),url(mist.webp?v=27d210f6)}
+.edition-cover[data-cover=community]::after {background-image:linear-gradient(#17372226,#0c271b70),url(mist.webp?v=4f0a2e04)}
 .edition-cover[data-cover=research] {background:#162a30;color:#deff8d}
 .edition-cover[data-cover=research]::before {content:"Fieldwork";left:7%;top:11%;letter-spacing:-.05em}
 .edition-cover[data-cover=research]::after {inset:19% 7% 10%;background:repeating-linear-gradient(90deg,#b5e799 0 5%,transparent 5% 7.7%);clip-path:polygon(0 62%,20% 33%,43% 61%,52% 21%,72% 44%,100% 0,100% 100%,0 100%)}

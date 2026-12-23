@@ -1,19 +1,19 @@
 // New templates use their own class names. Previously saved pages keep their original styles.
 const editions = {
   startup: {
-    name: '项目官网', label: 'Flowkit', issue: '产品介绍', photo: 'fold.webp?v=27d210f6', alt: '蓝色玻璃薄片绕成的流动绳结',
+    name: '项目官网', label: 'Flowkit', issue: '产品介绍', photo: 'fold.webp?v=4f0a2e04', alt: '蓝色玻璃薄片绕成的流动绳结',
     title: '从一个想法，<br>到一次发布。', sub: '让设计稿、讨论和反馈在同一处相遇。为小团队打造的项目协作空间。', action: '探索工作流', anchor: 'highlights',
     section: '把注意力留给创作', intro: '在项目的每个阶段，找到下一步该做的事。',
     items: [['收集灵感', '把草图、参考资料和随手记下的想法，整理到一块共享画板上。'], ['一起打磨', '邀请伙伴在设计稿上留下批注，逐条确认每个细节。'], ['交付作品', '整理最终版本，分享一份包含素材和使用说明的交付清单。']]
   },
   portfolio: {
-    name: '个人作品集', label: 'Forma®', issue: '空间摄影', photo: 'atrium.webp?v=27d210f6', alt: '陶土色的建筑、弧墙和光影中的台阶',
+    name: '个人作品集', label: 'Forma®', issue: '空间摄影', photo: 'atrium.webp?v=4f0a2e04', alt: '陶土色的建筑、弧墙和光影中的台阶',
     title: '光的<br>形状', sub: '林屿的建筑与空间摄影选集', action: '浏览作品手记', anchor: 'notes',
     section: '空间手记', intro: '沿着光线在墙面上移动的轨迹，记录一座建筑里的时间。',
     items: [['晨间，弧墙', '天刚亮，漫射光为混凝土镀上一层柔和的灰白。'], ['正午，回廊', '沿楼梯向上，转角处的一抹陶红打破了墙体的沉默。'], ['傍晚，庭院', '橄榄树的影子慢慢爬上高墙，晚风吹动了最后一点亮色。']]
   },
   community: {
-    name: '品牌故事', label: '山间集', issue: '山野茶事', photo: 'mist.webp?v=27d210f6', alt: '薄雾中的山林、老树和层叠的茶园',
+    name: '品牌故事', label: '山间集', issue: '山野茶事', photo: 'mist.webp?v=4f0a2e04', alt: '薄雾中的山林、老树和层叠的茶园',
     title: '山间有茶', sub: '在晨雾散去之前，遇见第一片新绿。', action: '读一段山里的故事', anchor: 'story',
     section: '一盏茶的来处', intro: '山岚、日光和手上的温度，都藏在叶片里。',
     items: [['入山', '清晨沿着山路上行，等露水慢慢散去，再开始一天的采摘。'], ['制茶', '竹匾在廊下铺开，一双手轻轻翻动叶片，让香气慢慢舒展。'], ['围坐', '取水，温杯。把这一季的第一泡茶，留给远道而来的朋友。']]

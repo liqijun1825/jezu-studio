@@ -1,4 +1,4 @@
-import { setElementLayer } from './layering.js?v=27d210f6';
+import { setElementLayer } from './layering.js?v=4f0a2e04';
 
 // Imported code is never executed inside the editor. The iframe has no allow-scripts.
 export const IMPORT_CSP="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; form-action 'none'; base-uri 'none'";

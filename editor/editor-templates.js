@@ -2,7 +2,7 @@
  * 界筑可视化编辑器内置整页模板、基础元素与业务模块工厂。
  */
 
-import { editionHtml } from './studio-templates.js?v=27d210f6';
+import { editionHtml } from './studio-templates.js?v=4f0a2e04';
 
 export const starterTemplate = nextId => editionHtml('startup', nextId);
 export const portfolioTemplate = nextId => editionHtml('portfolio', nextId);

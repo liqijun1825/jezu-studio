@@ -1,5 +1,5 @@
-import { icon } from './studio-icons.js?v=27d210f6';
-import { escapeHtml } from './editor-export.js?v=27d210f6';
+import { icon } from './studio-icons.js?v=4f0a2e04';
+import { escapeHtml } from './editor-export.js?v=4f0a2e04';
 
 const types = new Map(Object.entries({
   text: 'Type', heading: 'Heading', button: 'MousePointerClick', image: 'Image',

@@ -1,10 +1,10 @@
 /**
  * 界筑编辑器与 Agent 工作台的同源 iframe postMessage 通信桥。
  */
-import { createPage, createProject, safeText } from './project-store.js?v=27d210f6';
-import { importWebsite } from './html-import.js?v=27d210f6';
-import { canonicalPath, pageFilename } from './project-validation.js?v=27d210f6';
-import { createBridgeQueue, pageFingerprint } from './editor-bridge.js?v=27d210f6';
+import { createPage, createProject, safeText } from './project-store.js?v=4f0a2e04';
+import { importWebsite } from './html-import.js?v=4f0a2e04';
+import { canonicalPath, pageFilename } from './project-validation.js?v=4f0a2e04';
+import { createBridgeQueue, pageFingerprint } from './editor-bridge.js?v=4f0a2e04';
 
 export function setupAgentBridge({
   repo,

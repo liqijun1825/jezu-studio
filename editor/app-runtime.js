@@ -2,24 +2,24 @@
  * 界筑（Jezu）可视化编辑器主运行时。
  * 模板、导出检查、存储健康与 Agent 通信已拆分至独立 ES 模块，本文件负责画布编排与交互绑定。
  */
-import { setupDashboard } from './dashboard.js?v=27d210f6';
-import { icon, loadStudioIcons } from './studio-icons.js?v=27d210f6';
-import { createLayerTree } from './layer-tree.js?v=27d210f6';
+import { setupDashboard } from './dashboard.js?v=4f0a2e04';
+import { icon, loadStudioIcons } from './studio-icons.js?v=4f0a2e04';
+import { createLayerTree } from './layer-tree.js?v=4f0a2e04';
 import {
   selectionRoots, stripEditingState, captureSelection, instantiateSelection,
   removeSelection, translation, measureSelection, movement, alignment
-} from './canvas-selection.js?v=27d210f6';
-import { prepareTemplate, editionCss } from './studio-templates.js?v=27d210f6';
-import { setupEditorLayout } from './agent-layout.js?v=27d210f6';
-import { STORAGE_KEY, LocalProjectRepository, createProject, createPage, clone, makeId, safeText, slugify } from './project-store.js?v=27d210f6';
-import { importWebsite, ImportedEditor } from './html-import.js?v=27d210f6';
-import { createBackup, parseBackup } from './project-backup.js?v=27d210f6';
-import { setElementLayer } from './layering.js?v=27d210f6';
-import { GRID_SELECTOR, gridColumns, renderGridControls, resolveGrid } from './grid-editor.js?v=27d210f6';
-import { materialCatalog, createMaterial, normalizeEditable, materialCss } from './materials.js?v=27d210f6';
-import { canonicalPath, pageFilename } from './project-validation.js?v=27d210f6';
-import { sanitizeProjectContent } from './html-sanitize.js?v=27d210f6';
-import { SafeCanvasBrowser, isEditorModeShortcut, commitModeChange } from './editor-mode.js?v=27d210f6';
+} from './canvas-selection.js?v=4f0a2e04';
+import { prepareTemplate, editionCss } from './studio-templates.js?v=4f0a2e04';
+import { setupEditorLayout } from './agent-layout.js?v=4f0a2e04';
+import { STORAGE_KEY, LocalProjectRepository, createProject, createPage, clone, makeId, safeText, slugify } from './project-store.js?v=4f0a2e04';
+import { importWebsite, ImportedEditor } from './html-import.js?v=4f0a2e04';
+import { createBackup, parseBackup } from './project-backup.js?v=4f0a2e04';
+import { setElementLayer } from './layering.js?v=4f0a2e04';
+import { GRID_SELECTOR, gridColumns, renderGridControls, resolveGrid } from './grid-editor.js?v=4f0a2e04';
+import { materialCatalog, createMaterial, normalizeEditable, materialCss } from './materials.js?v=4f0a2e04';
+import { canonicalPath, pageFilename } from './project-validation.js?v=4f0a2e04';
+import { sanitizeProjectContent } from './html-sanitize.js?v=4f0a2e04';
+import { SafeCanvasBrowser, isEditorModeShortcut, commitModeChange } from './editor-mode.js?v=4f0a2e04';
 import {
   starterTemplate,
   templateFactories,
@@ -27,7 +27,7 @@ import {
   createModuleFactories,
   matchModule,
   resolveTemplateHtml
-} from './editor-templates.js?v=27d210f6';
+} from './editor-templates.js?v=4f0a2e04';
 import {
   escapeHtml,
   safeDisplay,
@@ -37,9 +37,9 @@ import {
   zipBundle,
   buildProjectZipFiles,
   downloadContent
-} from './editor-export.js?v=27d210f6';
-import { setupStorageUI } from './editor-storage-ui.js?v=27d210f6';
-import { setupAgentBridge } from './editor-agent-bridge.js?v=27d210f6';
+} from './editor-export.js?v=4f0a2e04';
+import { setupStorageUI } from './editor-storage-ui.js?v=4f0a2e04';
+import { setupAgentBridge } from './editor-agent-bridge.js?v=4f0a2e04';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));

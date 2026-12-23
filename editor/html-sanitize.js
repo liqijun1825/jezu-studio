@@ -1,4 +1,4 @@
-import { buildImported, safeUrl } from './html-import.js?v=27d210f6';
+import { buildImported, safeUrl } from './html-import.js?v=4f0a2e04';
 
 const ACTIVE_CONTENT = 'script,iframe,object,embed,base,link,meta,style,svg,math,template,noscript,form';
 const URL_ATTRIBUTES = new Set(['href', 'src', 'xlink:href', 'poster']);

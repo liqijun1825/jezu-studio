@@ -4,21 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="界筑：面向零基础创作者的可视化前端搭建与导出平台。" />
-  <title>界筑 Jezu · 可视化前端搭建平台</title>
-  <link rel="icon" type="image/svg+xml" href="jezu.svg?v=27d210f6">
-  <script src="studio-skin.js?v=27d210f6"></script>
-  <link rel="stylesheet" href="styles.css?v=27d210f6" />
-  <link rel="stylesheet" href="editor-improvements.css?v=27d210f6" />
-  <link rel="stylesheet" href="import-editor.css?v=27d210f6" />
-  <link rel="stylesheet" href="agent-editor.css?v=27d210f6" />
-  <link rel="stylesheet" href="studio.css?v=27d210f6" />
-  <link rel="stylesheet" href="dashboard.css?v=27d210f6" />
-  <link rel="stylesheet" href="editor-shell.css?v=27d210f6" />
+  <title>界筑 Jezu · 可视化编辑器</title>
+  <link rel="icon" type="image/svg+xml" href="jezu.svg?v=4f0a2e04">
+  <script src="studio-skin.js?v=4f0a2e04"></script>
+  <link rel="stylesheet" href="styles.css?v=4f0a2e04" />
+  <link rel="stylesheet" href="editor-improvements.css?v=4f0a2e04" />
+  <link rel="stylesheet" href="import-editor.css?v=4f0a2e04" />
+  <link rel="stylesheet" href="agent-editor.css?v=4f0a2e04" />
+  <link rel="stylesheet" href="studio.css?v=4f0a2e04" />
+  <link rel="stylesheet" href="dashboard.css?v=4f0a2e04" />
+  <link rel="stylesheet" href="editor-shell.css?v=4f0a2e04" />
 </head>
 <body>
   <div class="dashboard" id="dashboardView" hidden>
     <header class="studio-header">
-      <div class="studio-brand"><span class="jezu-mark"></span><strong>界筑</strong><span>Jezu</span></div>
+      <div class="studio-brand">
+        <span class="jezu-mark" aria-hidden="true"></span>
+        <span class="jezu-wordmark">
+          <svg class="jezu-wordmark-cn" xmlns="http://www.w3.org/2000/svg" viewBox="2 1.5 52 26" fill="none" aria-hidden="true">
+            <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M6.2 2.5h13.6c1.2 0 2 .8 2 2v8.1c0 1.2-.8 2-2 2H6.2c-1.2 0-2-.8-2-2V4.5c0-1.2.8-2 2-2Zm.4 2.3v2.7h5.2V4.8H6.6Zm7.6 0v2.7h5.2V4.8h-5.2ZM6.6 9.6v2.7h5.2V9.6H6.6Zm7.6 0v2.7h5.2V9.6h-5.2Z"/>
+            <path fill="currentColor" d="M13 14.1 2.2 20.9l1.5 2.1L13 17.2l9.3 5.8 1.5-2.1L13 14.1Z"/>
+            <path fill="currentColor" d="M8.5 19.1h2.5v3.1c0 1.7-.7 3.1-2.5 4.4l-2-1.7c1.4-.9 2-1.9 2-3.2v-2.6Z"/>
+            <path fill="currentColor" d="M15.4 19.1h2.6v7.4h-2.6v-7.4Z"/>
+            <path fill="currentColor" d="M30.4 2.1h2.7l-2.9 6.6h-2.6l2.8-6.6Z"/>
+            <path fill="currentColor" d="M31.2 4.6h7.2v2.2h-7.2V4.6Z"/>
+            <path fill="currentColor" d="M33.5 7.4h2.4l1.1 2.7h-2.4l-1.1-2.7Z"/>
+            <path fill="currentColor" d="M41.2 2.1h2.7l-2.8 6.4h-2.6l2.7-6.4Z"/>
+            <path fill="currentColor" d="M42 4.6h8.2v2.2H42V4.6Z"/>
+            <path fill="currentColor" d="M44.5 7.4h2.4l1.1 2.7h-2.4l-1.1-2.7Z"/>
+            <path fill="currentColor" d="M28.5 12h9.2v2.3h-9.2V12Z"/>
+            <path fill="currentColor" d="M31.9 14h2.4v8.2h-2.4V14Z"/>
+            <path fill="currentColor" d="M28.1 22.8 37.8 20.4l.4 2.3-9.6 2.5-.5-2.4Z"/>
+            <path fill="currentColor" d="M39.3 12h7.6c1.2 0 2 .8 2 2v9.2c0 .6.3.9.9.9h.7l.4-2.2 2.1.6-.6 2.7c-.3 1.1-1 1.6-2.2 1.6h-1.4c-1.5 0-2.4-.9-2.4-2.5V14.3h-4.6v5.9c0 2.6-.9 4.9-3.1 6.7l-1.9-1.7c1.8-1.4 2.5-3.1 2.5-5.1V12Z"/>
+            <rect class="jezu-wordmark-dot" x="42.1" y="17.7" width="3.2" height="3.2" rx=".7" transform="rotate(45 43.7 19.3)"/>
+          </svg>
+          <span class="jezu-wordmark-en" aria-hidden="true">JEZU</span>
+          <span class="sr-only">界筑 Jezu</span>
+        </span>
+      </div>
       <div class="dashboard-actions">
         <button type="button" class="studio-icon" data-theme-switch title="切换外观">
           <span data-icon="Moon" class="moon"></span><span data-icon="Sun" class="sun"></span>
@@ -37,7 +60,7 @@
             <button id="describeProjectBtn"><span data-icon="Sparkles"></span>一句话搭建</button>
           </div>
         </div>
-        <img src="blueprint.svg?v=27d210f6" alt="" draggable="false">
+        <img src="blueprint.svg?v=4f0a2e04" alt="" draggable="false">
       </section>
       <section class="studio-gallery" aria-labelledby="galleryHeading">
         <div class="studio-section-header">
@@ -356,6 +379,6 @@
 
   <dialog id="storageDialog" class="storage-dialog"><button class="dialog-close floating" aria-label="关闭存储管理">×</button><span class="eyebrow">LOCAL STORAGE</span><h2>本机存储空间管理</h2><p id="storageSummary">正在统计存储占用…</p><div class="storage-track storage-dialog-track" id="storageDialogBar"><i></i></div><div class="storage-actions"><button type="button" class="primary-btn" id="storageBackupAllBtn">备份全部项目</button><button type="button" class="ghost-btn" id="storagePruneAssetsBtn">清理未引用素材</button><button type="button" class="ghost-btn" id="storageTrimVersionsBtn">精简旧版本</button><button type="button" class="ghost-btn" id="storageClearDraftBtn">清理暂存草稿</button></div><div class="storage-breakdown" id="storageBreakdown"></div></dialog>
 
-  <script type="module" src="app-runtime.js?v=27d210f6"></script>
+  <script type="module" src="app-runtime.js?v=4f0a2e04"></script>
 </body>
 </html>

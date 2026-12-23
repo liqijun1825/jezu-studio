@@ -39,9 +39,10 @@
   min-height: 72px;
   padding: 11px max(var(--inset), (100% - var(--page-width)) / 2);
 }
-.studio-brand { font-weight: 700; font-size: 22px; line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
-.studio-brand .jezu-mark { height: 37px; width: 37px; }
-.studio-brand > span:last-child { color: var(--dim); margin-left: -3px; font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
+.studio-brand { gap: 10px; line-height: 1; white-space: nowrap; }
+.studio-brand .jezu-mark { height: 36px; width: 36px; }
+.studio-brand .jezu-wordmark-cn { height: 22px; }
+.studio-brand .jezu-wordmark-en { font-size: 9.5px; letter-spacing: .4em; }
 .dashboard .dashboard-actions { gap: 5px; }
 .dashboard .dashboard-actions .backup-action { color: var(--dim); padding-inline: 10px; font-size: 13px; }
 .dashboard .dashboard-actions .import-action { border-color: var(--stroke); margin-left: 8px; }
@@ -199,9 +200,10 @@ dialog button:disabled { opacity:.55; cursor:wait; }
   .dashboard { --inset: 16px; }
   .studio-main { padding-top: 20px; gap: 26px; }
   .studio-header { flex-wrap: wrap; gap: 7px; }
-  .studio-brand { font-size: 19px; gap: 6px; }
+  .studio-brand { gap: 8px; }
   .studio-brand .jezu-mark { width: 31px; height: 31px; }
-  .studio-brand span:last-child { display: none; }
+  .studio-brand .jezu-wordmark-cn { height: 19px; }
+  .studio-brand .jezu-wordmark-en { font-size: 8.5px; letter-spacing: .34em; }
   .dashboard .dashboard-actions { gap: 1px; }
   .dashboard .dashboard-actions .ghost-btn, .dashboard .studio-icon { padding: 0; width: 33px; margin: 0; border: 0; }
   .dashboard .studio-primary { padding: 8px 10px; min-height: 35px; font-size: 13px; gap: 4px; }
